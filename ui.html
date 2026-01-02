@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* 
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: #0066ff;
+    }
+
+   
+
+
+
+    .create-button:hover {
+      background: #f5f5f5;
+      border-color: #999;
+    }
+    .create-button:hover {
+      background: #e8e8e8;
+    } 
+      */
+  </style>
+
+  <div
+    style="width:100%; display: flex; justify-content: center; background-color: oklch(98.5% .002 247.839);">
+
+    <div style="margin: 20px;">
+      <div id="selectionCount" style="font-size: 17px; margin-bottom: 20px;">Selected components: 0</div>
+
+      <div style="margin-bottom: 20px;">
+
+        <label for="initialWidth"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Initial Frame Width(px):
+        </label>
+        <input type="number" id="initialWidth" value="1024" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;" />
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label htmlFor="mobileBreakpoint"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Mobile Breakpoint (px):
+        </label>
+        <input id="mobileBreakpoint" type="text" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;" value=768 />
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label htmlFor="tabletBreakpoint"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Tablet Breakpoint(px):
+        </label>
+        <input id="tabletBreakpoint" type="text" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;" value=1024 />
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label htmlFor="mobileComponent"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Mobile Component:
+        </label>
+        <select id="mobileComponent" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;">
+          <option value="">Select component...</option>
+        </select>
+        <p style="margin: 6px 0 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #666;">
+          Shown below the mobile breakpoint.
+        </p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label htmlFor="tabletComponent"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Tablet Component:
+        </label>
+        <select id="tabletComponent" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;">
+          <option value="">Select component...</option>
+        </select>
+        <p style="margin: 6px 0 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #666;">
+          Shown between mobile and tablet breakpoints.
+        </p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label htmlFor="desktopComponent"
+          style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #1a1a1a;">
+          Desktop Component:
+        </label>
+        <select id="desktopComponent" style="width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      background: white;
+      color: #1a1a1a;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;">
+          <option value="">Select component...</option>
+        </select>
+        <p style="margin: 6px 0 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #666;">
+          Shown above the tablet breakpoint.
+        </p>
+      </div>
+
+      <button id="create" style="width: 100%;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a1a;
+      background: white;
+      border: 1px solid #d1d1d1;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;">
+        Create Responsive Frame
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+
+  <script>
+    let components = [];
+
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (msg.type === 'selectionChanged') {
+        document.getElementById('selectionCount').textContent = `Selected components: ${msg.count}`;
+      } else if (msg.type === 'updateComponents') {
+        components = msg.components;
+        updateComponentSelects();
+      }
+    }
+
+    function updateComponentSelects() {
+      const selects = ['mobileComponent', 'tabletComponent', 'desktopComponent'];
+      selects.forEach(selectId => {
+        const select = document.getElementById(selectId);
+        select.innerHTML = '';
+        components.forEach(component => {
+          const option = document.createElement('option');
+          option.value = component.id;
+          option.textContent = component.name;
+          select.appendChild(option);
+        });
+      });
+    }
+
+    document.getElementById('create').onclick = () => {
+      const initialWidth = parseInt(document.getElementById('initialWidth').value);
+      const mobileBreakpoint = parseInt(document.getElementById('mobileBreakpoint').value);
+      const tabletBreakpoint = parseInt(document.getElementById('tabletBreakpoint').value);
+      const mobileComponentId = document.getElementById('mobileComponent').value;
+      const tabletComponentId = document.getElementById('tabletComponent').value;
+      const desktopComponentId = document.getElementById('desktopComponent').value;
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'create-responsive-frame',
+          initialWidth: initialWidth,
+          breakpoints: {
+            mobile: mobileBreakpoint,
+            tablet: tabletBreakpoint
+          },
+          components: {
+            mobile: mobileComponentId,
+            tablet: tabletComponentId,
+            desktop: desktopComponentId
+          }
+        }
+      }, '*');
+    }
+  </script>
+  </body>
+
+</html>
